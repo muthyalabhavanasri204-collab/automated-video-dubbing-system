@@ -1,21 +1,23 @@
-:::writing{variant="document" id="73182"}
 # Automated Video Dubbing System
+
+An AI-powered Python application that converts videos into English-dubbed videos using speech recognition, translation, text-to-speech, and audio-video processing.
 
 ## 1. Project Overview
 
-The Automated Video Dubbing System converts videos from different languages into English-dubbed videos using AI-powered speech recognition, translation, and text-to-speech technology.
+The Automated Video Dubbing System takes a YouTube video URL, downloads the video, extracts speech, converts spoken content into English, generates English audio, and combines it with the original video.
 
-The system accepts a YouTube video URL, downloads the video, processes the speech, generates English audio, and combines the generated audio with the original video.
+It supports multilingual speech processing and long-video processing.
 
 ## 2. Technologies Used
 
-- Python
-- yt-dlp – Video downloading
-- Faster-Whisper – Speech recognition and transcription
-- Edge TTS – English speech generation
-- Pydub – Audio processing
-- FFmpeg – Audio extraction, conversion, and video processing
-- tqdm – Progress display
+- **Python** – Main application and workflow orchestration
+- **yt-dlp** – YouTube video downloading
+- **Faster-Whisper** – Speech recognition and language detection
+- **Edge TTS** – English speech generation
+- **Pydub** – Audio processing
+- **FFmpeg** – Audio extraction and video processing
+- **tqdm** – Progress display
+- **Demucs** – Audio separation in non-fast mode
 
 ## 3. System Workflow
 
@@ -23,20 +25,43 @@ The system accepts a YouTube video URL, downloads the video, processes the speec
 2. yt-dlp downloads the video.
 3. FFmpeg extracts the audio.
 4. Faster-Whisper detects the spoken language and transcribes speech into timestamped segments.
-5. The text is translated into English.
+5. Speech content is translated into English when necessary.
 6. Edge TTS generates English speech.
-7. Generated audio segments are adjusted to match their original timings.
-8. FFmpeg combines the English audio with the original video.
-9. The system generates the final dubbed video.
+7. Generated audio segments are adjusted to match the original timestamps.
+8. FFmpeg combines the generated audio with the original video.
+9. The final English-dubbed MP4 video is generated.
 
-## 4. Installation
+## 4. Features
 
-Clone or download the project and open its folder.
+- YouTube URL input
+- Automatic language detection
+- Speech transcription
+- English translation
+- AI-generated English voice
+- Timestamp-based audio synchronization
+- Progress tracking
+- Fast processing mode
+- Long-video processing support
+- Processing reports
 
-Create and activate a virtual environment:
+## 5. Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/muthyalabhavanasri204-collab/automated-video-dubbing-system.git
+cd automated-video-dubbing-system
+```
+
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
+```
+
+Activate it on Windows:
+
+```powershell
 .venv\Scripts\activate
 ```
 
@@ -46,61 +71,58 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Install FFmpeg and ensure it is available in the system PATH.
+Install FFmpeg separately and ensure it is available in the system PATH.
 
-## 5. Running the Project
+## 6. Running the Project
 
-Basic command:
+Basic execution:
 
 ```bash
 python main.py "YOUTUBE_VIDEO_URL"
 ```
 
-CPU-based execution:
+CPU execution:
 
 ```bash
-python main.py "YOUTUBE_VIDEO_URL" --model base --device cpu --compute-type int8
+python main.py "YOUTUBE_VIDEO_URL" --model small --device cpu --compute-type int8
 ```
 
 Fast mode:
 
 ```bash
-python main.py "YOUTUBE_VIDEO_URL" --model base --device cpu --compute-type int8 --fast-mode
+python main.py "YOUTUBE_VIDEO_URL" --model small --device cpu --compute-type int8 --fast-mode
 ```
 
-## 6. Output
+Fast mode skips audio separation and replaces the original audio with generated speech.
 
-The generated English-dubbed video is saved as:
+## 7. Testing Results
+
+| Test | Input language | Processing time |
+|---|---|---:|
+| 30-minute video | Telugu | 25.73 minutes |
+| 2-hour video | English | 46.12 minutes |
+
+- 30-minute test: 903 translated segments.
+- 2-hour test: 1,485 processed segments.
+
+Both test videos were successfully generated.
+
+## 8. Output
+
+The final video is saved as:
 
 ```text
 runs/<test_folder>/dubbed_english.mp4
 ```
 
-The processing folder may also contain:
-- Downloaded source video
-- Extracted audio
-- Transcription JSON
-- Generated TTS audio segments
-- Timing-adjusted audio segments
-- Run report
+The processing folder may also contain transcription data, generated audio segments, and a `run_report.json` file.
 
-## 7. Features
+## 9. Project Objective
 
-- YouTube video URL input
-- Automatic language detection
-- Speech transcription
-- English speech generation
-- Timestamp-based audio synchronization
-- Video and audio merging
-- Processing progress display
-- Fast mode for reduced processing steps
-
-## 8. Project Objective
-
-The objective is to simplify multilingual video accessibility by automatically converting spoken content into English audio while retaining the original video.
+The objective is to improve multilingual video accessibility by automatically converting spoken content into English audio while retaining the original video.
 
 ---
 
 **Project:** Automated Video Dubbing System  
-**Language:** Python
-:::
+**Programming Language:** Python  
+**Developer:** Bhavana Sri
