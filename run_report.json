@@ -1,0 +1,12 @@
+{
+  "source_url": "https://youtu.be/ON4Hef413zE?si=6E7FkpO93_tEBBln",
+  "source_video": "C:\\Users\\M.Bhavana Sri\\OneDrive\\Desktop\\automated_video_dubbing\\runs\\30min_assignment_test\\source.mp4",
+  "output_video": "C:\\Users\\M.Bhavana Sri\\OneDrive\\Desktop\\automated_video_dubbing\\runs\\30min_assignment_test\\dubbed_english.mp4",
+  "source_language": "te",
+  "translated_segments": 903,
+  "voice": "en-US-AriaNeural",
+  "fast_mode": true,
+  "tts_concurrency": 3,
+  "processing_time_seconds": 1543.92,
+  "processing_time_minutes": 25.73
+}
